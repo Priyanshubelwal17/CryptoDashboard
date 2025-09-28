@@ -7,12 +7,20 @@ export default function Home() {
   const [coin, setCoin] = useState("bitcoin");
   const [days, setDays] = useState(7);
 
-  useEffect(async function fetchChartData() {
-    fetch(
-      `https://api.coingecko.com/api/v3/coins/${coin}/market_chart?vs_currency=usd&days=${days}`
-    );
-  },[coin, days]),
-    
+  useEffect(() => {
+    const fetchChartData = async () => {
+      try {
+        const response = fetch(
+          `https://api.coingecko.com/api/v3/coins/${coin}/market_chart?vs_currency=usd&days=${days}`
+        );
+        const data = await (await response).json();
+        setChartData(data.prices);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+    fetchChartData();
+  }, [coin, days]);
 
   const coinOptions = ["bitcoin", "ethereum", "dogecoin"];
   const dayOptions = [1, 7, 30];
@@ -44,7 +52,7 @@ export default function Home() {
           ))}
         </select>
       </div>
-      <p className="text-gray-400">{coin}</p>
+      <p className="text-gray-400">{chartData.length}</p>
     </main>
   );
 }
