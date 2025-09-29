@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PriceChart from "./components/PriceChart";
 
 export default function Home() {
   const [chartData, setChartData] = useState([]);
@@ -51,6 +52,13 @@ export default function Home() {
             <option key={day}>{day}</option>
           ))}
         </select>
+      </div>
+      <div className="w-full max-w-4xl h-96 mt-8 p-4 bg-gray-800 rounded-lg">
+        {chartData.length > 0 ? (
+          <PriceChart data={chartData} />
+        ) : (
+          <p className="text-gray-400">Loading...</p>
+        )}
       </div>
       <p className="text-gray-400">{chartData.length}</p>
     </main>
